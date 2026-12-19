@@ -246,7 +246,7 @@ export default function Home() {
             world works. With a background in International Studies and
             Diplomacy, I enjoy exploring new ideas, having thoughtful
             conversations, and learning from different perspectives. When I'm
-            not behind my screen, you'll probably find me watching a good movie
+            not behind my screen, you'll probably find me catching up on the latest gist across social media
             or{" "}
             <span tabIndex={0} className="cooking-hover">
               <span className="cooking-word">cooking</span>
