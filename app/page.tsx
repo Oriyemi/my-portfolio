@@ -1,18 +1,9 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  ArrowUpRight,
-  Mail,
-  MessageCircle,
-} from "lucide-react";
-
-import {
-  SiGithub,
-  SiInstagram,
-  SiX,
-} from "@icons-pack/react-simple-icons";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { SiGithub, SiInstagram, SiX } from "@icons-pack/react-simple-icons";
 
 const projects = [
   {
@@ -30,25 +21,17 @@ const projects = [
   },
   {
     name: "Doka",
-    description: "A web application built to simplify document-related workflows.",
+    description:
+      "A web application built to simplify document-related workflows.",
     image: "/images/doka app.png",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Resend",
-    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Resend"],
     link: "https://doka-lilac.vercel.app/",
   },
   {
     name: "Invoice Application",
     description: "An application for managing invoices.",
     image: "/images/invoice-app.png",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "React",
-    ],
+    technologies: ["Next.js", "TypeScript", "React"],
     link: "https://invoice-app-blond-kappa.vercel.app/",
   },
 ];
@@ -93,21 +76,11 @@ const technologyGroups = [
   },
   {
     title: "Backend & Database",
-    technologies: [
-      "Node.js",
-      "PostgreSQL",
-      "Supabase",
-    ],
+    technologies: ["Node.js", "PostgreSQL", "Supabase"],
   },
   {
     title: "Tools & Platforms",
-    technologies: [
-      "Git",
-      "GitHub",
-      "Resend",
-      "Better Auth",
-      "VS Code",
-    ],
+    technologies: ["Git", "GitHub", "Resend", "Better Auth", "VS Code"],
   },
 ];
 
@@ -158,7 +131,7 @@ export default function Home() {
       {
         rootMargin: "-20% 0px -60% 0px",
         threshold: 0,
-      }
+      },
     );
 
     sections.forEach((section) => {
@@ -175,18 +148,14 @@ export default function Home() {
         <div>
           {/* INTRODUCTION */}
           <div>
-            <h1 className="intro-name">
-              Esan Oriyemi Faith
-            </h1>
+            <h1 className="intro-name">Esan Oriyemi Faith</h1>
 
-            <h2 className="intro-role">
-              Frontend Developer
-            </h2>
+            <h2 className="intro-role">Frontend Developer</h2>
 
             <p className="intro-description">
-              I build software that solves real-world problems,
-              turns bold ideas into meaningful digital experiences,
-              and makes everyday life simpler through technology.
+              I build software that solves real-world problems, turns bold ideas
+              into meaningful digital experiences, and makes everyday life
+              simpler through technology.
             </p>
           </div>
 
@@ -220,24 +189,16 @@ export default function Home() {
           </div>
 
           {/* DESKTOP NAVIGATION */}
-          <nav
-            className="navigation"
-            aria-label="Main navigation"
-          >
+          <nav className="navigation" aria-label="Main navigation">
             {navigation.map((item) => {
-              const isActive =
-                activeSection === item.href.slice(1);
+              const isActive = activeSection === item.href.slice(1);
 
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`nav-link ${
-                    isActive ? "active" : ""
-                  }`}
-                  aria-current={
-                    isActive ? "location" : undefined
-                  }
+                  className={`nav-link ${isActive ? "active" : ""}`}
+                  aria-current={isActive ? "location" : undefined}
                 >
                   <span className="nav-line" />
                   {item.label}
@@ -250,34 +211,57 @@ export default function Home() {
 
       {/* RIGHT CONTENT */}
       <div className="content">
-
         {/* ABOUT */}
         <section id="about" className="section">
           <h2 className="section-label">About</h2>
 
           <p className="section-text">
-            My journey into web development began in 2023,
-            when I started learning HTML and CSS through
-            YouTube tutorials and building simple landing pages.
-            Along the way, I met Remi, who taught me programming
-            from the ground up and helped turn my curiosity into
-            a passion for building software.
+            Hi there! I'm Faith, and I enjoy building things for the web. My
+            journey into web development began in 2023, when I started learning
+            HTML and CSS through YouTube tutorials and building simple landing
+            pages. Along the way, I met Remi, who taught me programming from the
+            ground up and helped turn my curiosity into a passion for building
+            software.
           </p>
 
           <p className="section-text">
-            I work primarily with React, Next.js, TypeScript,
-            and Node.js. I enjoy turning ideas into practical
-            solutions, building intuitive interfaces, and
-            creating digital experiences that solve real-world
-            problems.
+            I work primarily with React, Next.js, TypeScript, and Node.js. I
+            enjoy turning ideas into practical solutions, building intuitive
+            interfaces, and creating digital experiences that solve real-world
+            problems. One of the projects I've been working on is{" "}
+            <a
+              href="https://veri-mark-six.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="verimark-link"
+            >
+              VeriMark
+            </a>
+            , a product authenticity verification platform designed to help
+            people identify genuine products.
           </p>
 
           <p className="section-text">
-            Outside of coding, I'm curious about technology,
-            people, and how the world works. With a background
-            in International Studies and Diplomacy, I enjoy
-            exploring new ideas, having thoughtful conversations,
-            and learning from different perspectives.
+            Outside of coding, I'm curious about technology, people, and how the
+            world works. With a background in International Studies and
+            Diplomacy, I enjoy exploring new ideas, having thoughtful
+            conversations, and learning from different perspectives. When I'm
+            not behind my screen, you'll probably find me watching a good movie
+            or{" "}
+            <span tabIndex={0} className="cooking-hover">
+              <span className="cooking-word">cooking</span>
+
+              <span className="chef-image">
+                <Image
+                  src="/images/lady-chef.png"
+                  alt="Cute lady chef"
+                  width={80}
+                  height={80}
+                  className="chef-illustration"
+                />
+              </span>
+            </span>
+            .
           </p>
         </section>
 
@@ -286,13 +270,8 @@ export default function Home() {
           <h2 className="section-label">Experience</h2>
 
           {experiences.map((experience) => (
-            <article
-              key={experience.company}
-              className="experience-card"
-            >
-              <div className="experience-date">
-                {experience.period}
-              </div>
+            <article key={experience.company} className="experience-card">
+              <div className="experience-date">{experience.period}</div>
 
               <div className="experience-details">
                 <a
@@ -305,15 +284,10 @@ export default function Home() {
                     {experience.role} · {experience.company}
                   </h3>
 
-                  <ArrowUpRight
-                    size={16}
-                    className="experience-arrow"
-                  />
+                  <ArrowUpRight size={16} className="experience-arrow" />
                 </a>
 
-                <p className="experience-location">
-                  {experience.location}
-                </p>
+                <p className="experience-location">{experience.location}</p>
 
                 <div className="experience-description">
                   {experience.description.map((item, index) => (
@@ -323,10 +297,7 @@ export default function Home() {
 
                 <div className="project-tags">
                   {experience.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="project-tag"
-                    >
+                    <span key={technology} className="project-tag">
                       {technology}
                     </span>
                   ))}
@@ -372,22 +343,14 @@ export default function Home() {
                   <h3 className="project-title">
                     {project.name}
 
-                    <ArrowUpRight
-                      size={16}
-                      className="project-arrow"
-                    />
+                    <ArrowUpRight size={16} className="project-arrow" />
                   </h3>
 
-                  <p className="project-description">
-                    {project.description}
-                  </p>
+                  <p className="project-description">{project.description}</p>
 
                   <div className="project-tags">
                     {project.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="project-tag"
-                      >
+                      <span key={technology} className="project-tag">
                         {technology}
                       </span>
                     ))}
@@ -397,10 +360,7 @@ export default function Home() {
             ))}
           </div>
 
-          <a
-            href="/archive"
-            className="text-link archive-link"
-          >
+          <a href="/archive" className="text-link archive-link">
             View Full Project Archive
             <ArrowUpRight size={17} />
           </a>
@@ -411,26 +371,18 @@ export default function Home() {
           <h2 className="section-label">Technologies</h2>
 
           <p className="section-text">
-            Here are some of the technologies and tools I use
-            to build and bring ideas to life.
+            Here are some of the technologies and tools I use to build and bring
+            ideas to life.
           </p>
 
           <div className="technology-list">
             {technologyGroups.map((group) => (
-              <div
-                key={group.title}
-                className="technology-group"
-              >
-                <h3 className="technology-category">
-                  {group.title}
-                </h3>
+              <div key={group.title} className="technology-group">
+                <h3 className="technology-category">{group.title}</h3>
 
                 <div className="project-tags">
                   {group.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="project-tag"
-                    >
+                    <span key={technology} className="project-tag">
                       {technology}
                     </span>
                   ))}
@@ -440,97 +392,121 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CONTACT */}
-        <section id="contact" className="section contact-section">
-          <h2 className="section-label">Get In Touch</h2>
+       
+{/* CONTACT */}
+<section id="contact" className="section contact-section">
+  <h2 className="section-label">Get In Touch</h2>
 
-          <div className="contact-content">
-            <h3>Let's work together.</h3>
+  <div className="contact-content">
+    <h3>Let's work together.</h3>
 
-            <p>
-              I'm open to opportunities, collaborations, and interesting
-              projects. Whether you have a question or just want to say
-              hello, my inbox is always open.
-            </p>
+    <p>
+      I'm always open to new opportunities, collaborations, and
+      interesting projects. If you have an idea, a question, or
+      simply want to connect, feel free to reach out. I'd love
+      to hear from you.
+    </p>
 
-            {/* EMAIL */}
-            <a
-              href="mailto:oriyemiesan@gmail.com"
-              className="contact-email"
-            >
-              <span className="contact-email-icon">
-                <Mail size={20} />
-              </span>
+    <div className="contact-methods">
+      {/* EMAIL */}
+      <a
+        href="mailto:oriyemiesan@gmail.com"
+        className="contact-email"
+      >
+        <span className="contact-email-icon">
+          <Mail size={20} />
+        </span>
 
-              <span className="contact-email-details">
-                <strong>Email</strong>
-                <small>Primary contact</small>
-                <span>oriyemiesan@gmail.com</span>
-              </span>
-            </a>
+        <span className="contact-email-details">
+          <strong>Email</strong>
+          <small>Best way to reach me</small>
+          <span>oriyemiesan@gmail.com</span>
+        </span>
 
-            {/* WHATSAPP */}
-            <a
-              href="https://wa.me/2349030253269"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-email"
-            >
-              <span className="contact-email-icon">
-                <MessageCircle size={20} />
-              </span>
+        <ArrowUpRight size={17} className="contact-arrow" />
+      </a>
 
-              <span className="contact-email-details">
-                <strong>WhatsApp</strong>
-                <small>Available for messages</small>
-                <span>+234 903 025 3269</span>
-              </span>
+      {/* WHATSAPP */}
+      <a
+        href="https://wa.me/2349030253269"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="contact-email"
+      >
+        <span className="contact-email-icon">
+          <MessageCircle size={20} />
+        </span>
 
-              <ArrowUpRight
-                size={17}
-                className="contact-arrow"
-              />
-            </a>
-          </div>
-        </section>
+        <span className="contact-email-details">
+          <strong>WhatsApp</strong>
+          <small>Available for messages</small>
+          <span>+234 903 025 3269</span>
+        </span>
+
+        <ArrowUpRight size={17} className="contact-arrow" />
+      </a>
+    </div>
+  </div>
+</section>
+
 
         {/* FOOTER */}
-        <footer className="footer">
-  <p>
-    Thoughtfully designed, independently built, and inspired by the
-    work of{" "}
-    <a
-      href="https://brittanychiang.com/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Brittany Chiang
-    </a>.
-  </p>
 
-  <p>
-    Made with{" "}
-    <a href="https://nextjs.org/" target="_blank" rel="noopener noreferrer">
-      Next.js
-    </a>{" "}
-    and{" "}
-    <a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer">
-      Tailwind CSS
-    </a>
-    , developed in{" "}
-    <a
-      href="https://code.visualstudio.com/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Visual Studio Code
-    </a>
-    , and hosted on{" "}
-    <a href="https://vercel.com/" target="_blank" rel="noopener noreferrer">
-      Vercel
-    </a>.
-  </p>
-</footer>
+        <footer className="footer">
+          <p>
+            Thoughtfully designed, independently built, and inspired by the work
+            of{" "}
+            <a
+              href="https://brittanychiang.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="verimark-link"
+            >
+              Brittany Chiang
+            </a>
+            .
+          </p>
+
+          <p>
+            Made with{" "}
+            <a
+              href="https://nextjs.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="verimark-link"
+            >
+              Next.js
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://tailwindcss.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="verimark-link"
+            >
+              Tailwind CSS
+            </a>
+            , developed in{" "}
+            <a
+              href="https://code.visualstudio.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="verimark-link"
+            >
+              Visual Studio Code
+            </a>
+            , and hosted on{" "}
+            <a
+              href="https://vercel.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="verimark-link"
+            >
+              Vercel
+            </a>
+            .
+          </p>
+        </footer>
       </div>
     </main>
   );

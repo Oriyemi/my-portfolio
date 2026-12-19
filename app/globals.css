@@ -212,11 +212,147 @@ a {
 
 .section-text {
   margin: 0 0 18px;
-  color: var(--foreground);
+  color: var(--muted);
   font-size: 15px;
   line-height: 1.9;
 }
+/* COOKING HOVER EFFECT */
+/* =========================
+   COOKING HOVER EFFECT
+========================= */
 
+.cooking-hover {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  outline: none;
+}
+
+.cooking-word {
+  display: inline-block;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  color: #e6f1ff;
+  transition: color 0.3s ease;
+}
+
+.cooking-hover:hover .cooking-word,
+.cooking-hover:focus .cooking-word {
+  background: linear-gradient(
+    90deg,
+    #f472b6,
+    #facc15,
+    #22d3ee
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Chef appears on the right */
+.chef-image {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  z-index: 20;
+  width: 85px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, -50%) scale(0.85);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.cooking-hover:hover .chef-image,
+.cooking-hover:focus .chef-image {
+  opacity: 1;
+  transform: translate(0, -50%) scale(1);
+}
+
+.chef-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.cooking-word {
+  position: relative;
+  z-index: 10;
+  display: inline-block;
+  font-weight: 600;
+  color: #ccd6f6;
+  transition: all 0.3s ease;
+}
+
+/* Rainbow text on hover */
+.cooking-hover:hover .cooking-word,
+.cooking-hover:focus .cooking-word {
+  background: linear-gradient(
+    90deg,
+    #f472b6,
+    #facc15,
+    #22d3ee
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Chef illustration */
+.chef-image {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 50%;
+  z-index: 20;
+  width: 96px;
+  pointer-events: none;
+
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.9);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Show chef on hover or keyboard focus */
+.cooking-hover:hover .chef-image,
+.cooking-hover:focus .chef-image {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.cooking-word {
+  position: relative;
+  z-index: 10;
+  display: inline-block;
+  font-weight: 600;
+  color: #ccd6f6;
+  transition: all 0.3s ease;
+}
+
+.chef-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+/* VERIMARK LINK */
+.verimark-link {
+  color: #e6f1ff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.verimark-link:hover {
+  color: #64ffda;
+}
 /* =========================
    EXPERIENCE
 ========================= */
@@ -474,6 +610,7 @@ a {
   font-weight: 600;
 }
 
+
 /* =========================
    CONTACT SECTION
 ========================= */
@@ -496,29 +633,43 @@ a {
 }
 
 .contact-content > p {
-  margin: 0 0 30px;
+  margin: 0 0 28px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.9;
+}
+
+/* CONTACT OPTIONS */
+
+.contact-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
 }
 
 .contact-email {
   display: flex;
   align-items: center;
   gap: 16px;
-  width: fit-content;
-  min-width: 280px;
+  width: 100%;
   padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: 5px;
   background: rgba(17, 34, 64, 0.45);
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
 .contact-email:hover {
   border-color: rgba(100, 255, 218, 0.4);
   background: rgba(17, 34, 64, 0.8);
+  transform: translateY(-2px);
 }
+
+/* CONTACT ICONS */
 
 .contact-email-icon {
   display: flex;
@@ -533,8 +684,12 @@ a {
   color: var(--accent);
 }
 
+/* CONTACT DETAILS */
+
 .contact-email-details {
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   gap: 2px;
 }
@@ -557,6 +712,22 @@ a {
   font-weight: 500;
   overflow-wrap: anywhere;
 }
+
+/* CONTACT ARROW */
+
+.contact-arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contact-email:hover .contact-arrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
 
 /* =========================
    FOOTER
