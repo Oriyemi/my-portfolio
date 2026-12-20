@@ -307,7 +307,7 @@ export default function Home() {
           ))}
 
           <a
-            href="/Faith_s_Resume.pdf"
+            href="/Faith_s_Resume__.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="text-link resume-link"
