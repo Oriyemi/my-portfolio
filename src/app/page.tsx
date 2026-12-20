@@ -41,7 +41,7 @@ const experiences = [
   {
     company: "Ayhomes Investment Limited",
     role: "Frontend Developer",
-    period: "MAY 2024 — DEC 2025",
+    period: "MAY 2024 — PRESENT ",
     location: "Lagos, Nigeria · Full-time, Onsite",
     website: "https://www.ayhomes.ng/",
     description: [
