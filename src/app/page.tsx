@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -153,9 +154,9 @@ export default function Home() {
             <h2 className="intro-role">Frontend Developer</h2>
 
             <p className="intro-description">
-              I build software that solves real-world problems, turns bold ideas
-              into meaningful digital experiences, and makes everyday life
-              simpler through technology.
+              I build software that solves real-world problems, turns bold
+              ideas into meaningful digital experiences, and makes everyday
+              life simpler through technology.
             </p>
           </div>
 
@@ -242,12 +243,12 @@ export default function Home() {
           </p>
 
           <p className="section-text">
-            Outside of coding, I'm curious about technology, people, and how the
-            world works. With a background in International Studies and
+            Outside of coding, I'm curious about technology, people, and how
+            the world works. With a background in International Studies and
             Diplomacy, I enjoy exploring new ideas, having thoughtful
             conversations, and learning from different perspectives. When I'm
-            not behind my screen, you'll probably find me catching up on the latest gist across social media
-            or{" "}
+            not behind my screen, you'll probably find me catching up on the
+            latest gist across social media or{" "}
             <span tabIndex={0} className="cooking-hover">
               <span className="cooking-word">cooking</span>
 
@@ -346,7 +347,9 @@ export default function Home() {
                     <ArrowUpRight size={16} className="project-arrow" />
                   </h3>
 
-                  <p className="project-description">{project.description}</p>
+                  <p className="project-description">
+                    {project.description}
+                  </p>
 
                   <div className="project-tags">
                     {project.technologies.map((technology) => (
@@ -371,8 +374,8 @@ export default function Home() {
           <h2 className="section-label">Technologies</h2>
 
           <p className="section-text">
-            Here are some of the technologies and tools I use to build and bring
-            ideas to life.
+            Here are some of the technologies and tools I use to build and
+            bring ideas to life.
           </p>
 
           <div className="technology-list">
@@ -392,70 +395,67 @@ export default function Home() {
           </div>
         </section>
 
-       
-{/* CONTACT */}
-<section id="contact" className="section contact-section">
-  <h2 className="section-label">Get In Touch</h2>
+        {/* CONTACT */}
+        <section id="contact" className="section contact-section">
+          <h2 className="section-label">Get In Touch</h2>
 
-  <div className="contact-content">
-    <h3>Let's work together.</h3>
+          <div className="contact-content">
+            <h3>Let's work together.</h3>
 
-    <p>
-      I'm always open to new opportunities, collaborations, and
-      interesting projects. If you have an idea, a question, or
-      simply want to connect, feel free to reach out. I'd love
-      to hear from you.
-    </p>
+            <p>
+              I'm always open to new opportunities, collaborations, and
+              interesting projects. If you have an idea, a question, or simply
+              want to connect, feel free to reach out. I'd love to hear from
+              you.
+            </p>
 
-    <div className="contact-methods">
-      {/* EMAIL */}
-      <a
-        href="mailto:oriyemiesan@gmail.com"
-        className="contact-email"
-      >
-        <span className="contact-email-icon">
-          <Mail size={20} />
-        </span>
+            <div className="contact-methods">
+              {/* EMAIL */}
+              <a
+                href="mailto:oriyemiesan@gmail.com"
+                className="contact-email"
+              >
+                <span className="contact-email-icon">
+                  <Mail size={20} />
+                </span>
 
-        <span className="contact-email-details">
-          <strong>Email</strong>
-          <small>Best way to reach me</small>
-          <span>oriyemiesan@gmail.com</span>
-        </span>
+                <span className="contact-email-details">
+                  <strong>Email</strong>
+                  <small>Best way to reach me</small>
+                  <span>oriyemiesan@gmail.com</span>
+                </span>
 
-        <ArrowUpRight size={17} className="contact-arrow" />
-      </a>
+                <ArrowUpRight size={17} className="contact-arrow" />
+              </a>
 
-      {/* WHATSAPP */}
-      <a
-        href="https://wa.me/2349030253269"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="contact-email"
-      >
-        <span className="contact-email-icon">
-          <MessageCircle size={20} />
-        </span>
+              {/* WHATSAPP */}
+              <a
+                href="https://wa.me/2349030253269"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-email"
+              >
+                <span className="contact-email-icon">
+                  <MessageCircle size={20} />
+                </span>
 
-        <span className="contact-email-details">
-          <strong>WhatsApp</strong>
-          <small>Available for messages</small>
-          <span>+234 903 025 3269</span>
-        </span>
+                <span className="contact-email-details">
+                  <strong>WhatsApp</strong>
+                  <small>Available for messages</small>
+                  <span>+234 903 025 3269</span>
+                </span>
 
-        <ArrowUpRight size={17} className="contact-arrow" />
-      </a>
-    </div>
-  </div>
-</section>
-
+                <ArrowUpRight size={17} className="contact-arrow" />
+              </a>
+            </div>
+          </div>
+        </section>
 
         {/* FOOTER */}
-
         <footer className="footer">
           <p>
-            Thoughtfully designed, independently built, and inspired by the work
-            of{" "}
+            Thoughtfully designed, independently built, and inspired by the
+            work of{" "}
             <a
               href="https://brittanychiang.com/"
               target="_blank"
