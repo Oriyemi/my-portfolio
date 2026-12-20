@@ -24,7 +24,7 @@ const projects = [
     name: "Doka",
     description:
       "An appointment booking platform where service providers list their services and customers book them online.",
-    image: "/images/doka app.png",
+    image: "/images/Doka app.png",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Resend"],
     link: "https://doka-lilac.vercel.app/",
   },
