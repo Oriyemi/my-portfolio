@@ -1,10 +1,9 @@
-
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 const projects = [
   {
-    year: "2024–2025",
+    year: "2025",
     name: "Ayhomes",
     madeAt: "Ayhomes Investment Limited",
     technologies: [
@@ -66,7 +65,6 @@ export default function ArchivePage() {
   return (
     <main className="archive-page">
       <div className="archive-container">
-
         <Link href="/" className="archive-back">
           <ArrowLeft size={17} />
           <span>Esan Oriyemi Faith</span>
@@ -82,6 +80,9 @@ export default function ArchivePage() {
               <tr>
                 <th scope="col">Year</th>
                 <th scope="col">Project</th>
+                <th scope="col">Made at</th>
+                <th scope="col">Built with</th>
+                <th scope="col">Link</th>
               </tr>
             </thead>
 
@@ -100,14 +101,41 @@ export default function ArchivePage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="archive-project-link"
-                      aria-label={`Visit ${project.name} project`}
                     >
                       {project.name}
-
                       <ArrowUpRight
                         size={17}
                         className="archive-project-icon"
                       />
+                    </a>
+                  </td>
+
+                  <td className="archive-made-at">
+                    {project.madeAt}
+                  </td>
+
+                  <td className="archive-technologies">
+                    <div className="archive-tech-list">
+                      {project.technologies.map((technology) => (
+                        <span
+                          key={technology}
+                          className="archive-tech-tag"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+
+                  <td className="archive-link-cell">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="archive-external-link"
+                    >
+                      {new URL(project.link).hostname.replace(/^www\./, "")}
+                      <ArrowUpRight size={15} />
                     </a>
                   </td>
                 </tr>
@@ -126,7 +154,6 @@ export default function ArchivePage() {
             <ArrowUpRight size={15} />
           </Link>
         </footer>
-
       </div>
     </main>
   );

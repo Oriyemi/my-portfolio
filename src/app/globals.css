@@ -143,8 +143,6 @@ a {
 
 /* =========================
    SOCIAL LINKS
-   DESKTOP: FIXED VERTICAL
-   MOBILE: HORIZONTAL UNDER INTRO
 ========================= */
 
 .social-links {
@@ -262,9 +260,7 @@ a {
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, 8px) scale(0.9);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .cooking-hover:hover .chef-image,
@@ -478,24 +474,35 @@ a {
    TECHNOLOGY TAGS
 ========================= */
 
-.project-tags {
+.project-tags,
+.archive-tech-list {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-top: 14px;
 }
 
-.project-tag {
+.project-tag,
+.archive-tech-tag {
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
-  border: 1px solid rgba(100, 255, 218, 0.12);
-  border-radius: 3px;
-  background: rgba(100, 255, 218, 0.07);
+  padding: 6px 12px;
+  border: 1px solid rgba(100, 255, 218, 0.08);
+  border-radius: 20px;
+  background: rgba(100, 255, 218, 0.09);
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.project-tag:hover,
+.archive-tech-tag:hover {
+  background: rgba(100, 255, 218, 0.14);
+  border-color: rgba(100, 255, 218, 0.2);
 }
 
 /* =========================
@@ -581,8 +588,6 @@ a {
   line-height: 1.9;
 }
 
-/* CONTACT OPTIONS */
-
 .contact-methods {
   display: flex;
   flex-direction: column;
@@ -599,10 +604,7 @@ a {
   border: 1px solid var(--border);
   border-radius: 5px;
   background: rgba(17, 34, 64, 0.45);
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    transform 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
 
 .contact-email:hover {
@@ -610,8 +612,6 @@ a {
   background: rgba(17, 34, 64, 0.8);
   transform: translateY(-2px);
 }
-
-/* CONTACT ICONS */
 
 .contact-email-icon {
   display: flex;
@@ -625,8 +625,6 @@ a {
   background: rgba(100, 255, 218, 0.07);
   color: var(--accent);
 }
-
-/* CONTACT DETAILS */
 
 .contact-email-details {
   display: flex;
@@ -655,14 +653,10 @@ a {
   overflow-wrap: anywhere;
 }
 
-/* CONTACT ARROW */
-
 .contact-arrow {
   flex-shrink: 0;
   color: var(--muted);
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
+  transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .contact-email:hover .contact-arrow {
@@ -708,7 +702,7 @@ a {
   align-items: center;
   gap: 10px;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   transition: gap 0.25s ease;
 }
@@ -718,7 +712,7 @@ a {
 }
 
 .archive-header {
-  margin: 12px 0 85px;
+  margin: 12px 0 65px;
 }
 
 .archive-header h1 {
@@ -730,7 +724,9 @@ a {
   letter-spacing: -1.8px;
 }
 
-/* ARCHIVE TABLE */
+/* =========================
+   ARCHIVE TABLE
+========================= */
 
 .archive-table-wrapper {
   width: 100%;
@@ -749,17 +745,42 @@ a {
   position: sticky;
   top: 0;
   z-index: 20;
-  padding: 14px 0 28px;
+  padding: 14px 12px 24px 0;
   background: var(--background);
   color: var(--heading);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   text-align: left;
 }
 
-.archive-table th:first-child,
-.archive-table td:first-child {
-  width: 110px;
+/* DESKTOP COLUMN WIDTHS */
+
+@media (min-width: 851px) {
+  .archive-table th:nth-child(1),
+  .archive-table td:nth-child(1) {
+    width: 78px;
+    padding-right: 8px;
+  }
+
+  .archive-table th:nth-child(2),
+  .archive-table td:nth-child(2) {
+    width: 225px;
+  }
+
+  .archive-table th:nth-child(3),
+  .archive-table td:nth-child(3) {
+    width: 155px;
+  }
+
+  .archive-table th:nth-child(4),
+  .archive-table td:nth-child(4) {
+    width: auto;
+  }
+
+  .archive-table th:nth-child(5),
+  .archive-table td:nth-child(5) {
+    width: 145px;
+  }
 }
 
 .archive-table tbody tr {
@@ -767,7 +788,7 @@ a {
 }
 
 .archive-table td {
-  padding: 25px 0;
+  padding: 20px 12px 20px 0;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
@@ -780,7 +801,7 @@ a {
 
 .archive-year {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   white-space: nowrap;
 }
@@ -789,10 +810,10 @@ a {
 
 .archive-project-link {
   display: inline-flex;
-  align-items: center;
-  gap: 7px;
+  align-items: flex-start;
+  gap: 5px;
   color: var(--heading);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
   text-decoration: none;
@@ -805,16 +826,55 @@ a {
 
 .archive-project-icon {
   flex-shrink: 0;
+  margin-top: 3px;
   opacity: 0;
   transform: translate(-3px, 3px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .archive-project-link:hover .archive-project-icon {
   opacity: 1;
   transform: translate(0, 0);
+}
+
+/* MADE AT */
+
+.archive-made-at {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* BUILT WITH */
+
+.archive-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.archive-tech-tag {
+  margin-top: 0;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+/* EXTERNAL LINK */
+
+.archive-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+
+.archive-external-link:hover {
+  color: var(--accent);
 }
 
 /* ARCHIVE FOOTER */
@@ -830,7 +890,7 @@ a {
 .archive-footer p {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -839,7 +899,7 @@ a {
   align-items: center;
   gap: 6px;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 12px;
   white-space: nowrap;
   transition: gap 180ms ease;
 }
@@ -869,8 +929,6 @@ a {
   .navigation {
     display: none;
   }
-
-  /* Social icons become horizontal below the introduction */
 
   .social-links {
     position: static;
@@ -913,6 +971,34 @@ a {
 
   .archive-page {
     padding: 80px 35px 60px;
+  }
+
+  /* Hide extra archive columns on tablet */
+
+  .archive-table th:nth-child(3),
+  .archive-table th:nth-child(4),
+  .archive-table th:nth-child(5),
+  .archive-table td:nth-child(3),
+  .archive-table td:nth-child(4),
+  .archive-table td:nth-child(5) {
+    display: none;
+  }
+
+  .archive-table th:first-child,
+  .archive-table td:first-child {
+    width: 100px;
+  }
+
+  .archive-table th {
+    font-size: 13px;
+  }
+
+  .archive-year {
+    font-size: 12px;
+  }
+
+  .archive-project-link {
+    font-size: 14px;
   }
 }
 
@@ -1008,7 +1094,9 @@ a {
     gap: 7px;
   }
 
-  .project-tag {
+  .project-tag,
+  .archive-tech-tag {
+    padding: 5px 10px;
     font-size: 10px;
   }
 
@@ -1051,19 +1139,17 @@ a {
   }
 
   .archive-back {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .archive-header {
-    margin: 12px 0 55px;
+    margin: 12px 0 50px;
   }
 
   .archive-header h1 {
     font-size: 36px;
     letter-spacing: -1.3px;
   }
-
-  /* Keep the table headings visible */
 
   .archive-table-wrapper {
     width: 100%;
@@ -1089,14 +1175,23 @@ a {
     padding: 0;
   }
 
+  .archive-table th:nth-child(3),
+  .archive-table th:nth-child(4),
+  .archive-table th:nth-child(5),
+  .archive-table td:nth-child(3),
+  .archive-table td:nth-child(4),
+  .archive-table td:nth-child(5) {
+    display: none;
+  }
+
   .archive-table th {
     position: sticky;
     top: 0;
     z-index: 20;
     display: table-cell;
-    padding: 12px 0 22px;
+    padding: 12px 0 20px;
     background: var(--background);
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 0;
     text-transform: none;
   }
@@ -1108,9 +1203,9 @@ a {
 
   .archive-table td {
     display: table-cell;
-    padding: 21px 0;
+    padding: 19px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 13px;
+    font-size: 12px;
     vertical-align: middle;
   }
 
@@ -1119,11 +1214,11 @@ a {
   }
 
   .archive-year {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .archive-project-link {
-    font-size: 14px;
+    font-size: 13px;
     gap: 4px;
     overflow-wrap: anywhere;
   }
@@ -1131,11 +1226,10 @@ a {
   .archive-project-icon {
     width: 14px;
     height: 14px;
+    margin-top: 2px;
     opacity: 1;
     transform: none;
   }
-
-  /* ARCHIVE FOOTER */
 
   .archive-footer {
     flex-direction: column;
@@ -1145,7 +1239,7 @@ a {
   }
 
   .archive-footer p {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .archive-home-link {
