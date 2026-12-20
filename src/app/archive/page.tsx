@@ -74,73 +74,40 @@ export default function ArchivePage() {
 
         <header className="archive-header">
           <h1>All Projects</h1>
-          <p>
-            A collection of things I've built and worked on.
-          </p>
         </header>
 
         <div className="archive-table-wrapper">
           <table className="archive-table">
             <thead>
               <tr>
-                <th>Year</th>
-                <th>Project</th>
-                <th>Made at</th>
-                <th>Built with</th>
-                <th>Link</th>
+                <th scope="col">Year</th>
+                <th scope="col">Project</th>
               </tr>
             </thead>
 
             <tbody>
               {projects.map((project) => (
                 <tr key={project.name}>
-                  <td data-label="Year">
+                  <td className="archive-year-cell">
                     <span className="archive-year">
                       {project.year}
                     </span>
                   </td>
 
-                  <td
-                    data-label="Project"
-                    className="archive-project-cell"
-                  >
-                    <span className="archive-project">
-                      {project.name}
-                    </span>
-                  </td>
-
-                  <td data-label="Made at">
-                    <span className="archive-made-at">
-                      {project.madeAt}
-                    </span>
-                  </td>
-
-                  <td
-                    data-label="Built with"
-                    className="archive-tech-cell"
-                  >
-                    <div className="archive-technologies">
-                      {project.technologies.map((technology) => (
-                        <span
-                          key={technology}
-                          className="archive-technology"
-                        >
-                          {technology}
-                        </span>
-                      ))}
-                    </div>
-                  </td>
-
-                  <td data-label="Link">
+                  <td className="archive-project-cell">
                     <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="archive-link"
-                      aria-label={`View ${project.name}`}
+                      className="archive-project-link"
+                      aria-label={`Visit ${project.name} project`}
                     >
-                      View
-                      <ArrowUpRight size={15} />
+                      {project.name}
+
+                      <ArrowUpRight
+                        size={17}
+                        className="archive-project-icon"
+                      />
                     </a>
                   </td>
                 </tr>
